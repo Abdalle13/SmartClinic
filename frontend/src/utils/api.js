@@ -1,7 +1,19 @@
 import axios from 'axios';
 
+const resolveBaseUrl = () => {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    const isLocal = host === 'localhost' || host === '127.0.0.1';
+    if (!isLocal) {
+      return '/api';
+    }
+  }
+  return import.meta.env.VITE_API_URL || '/api';
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://smart-clinic-steel.vercel.app/api',
+  baseURL: resolveBaseUrl(),
+  timeout: 20000,
   headers: { 'Content-Type': 'application/json' },
 });
 

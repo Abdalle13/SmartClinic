@@ -2,12 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 
-const StatCard = ({ title, value, icon: Icon, iconColor = 'text-emerald-500', iconBg = 'bg-emerald-50', trend, trendValue, index = 0 }) => (
+const StatCard = ({ title, value, icon: Icon, iconColor = 'text-emerald-500', iconBg = 'bg-emerald-50', trend, trendValue, index = 0, onClick }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
-    className="card card-hover p-4 sm:p-6"
+    onClick={onClick}
+    className={`card card-hover p-4 sm:p-6 ${onClick ? 'cursor-pointer' : ''}`}
   >
     <div className="flex items-start justify-between gap-3">
       <div className="flex-1 min-w-0">

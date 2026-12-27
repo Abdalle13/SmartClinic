@@ -12,6 +12,7 @@ const SettingsPage = () => {
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState(null);
 
   useEffect(() => {
     api.get('/settings')
@@ -23,12 +24,13 @@ const SettingsPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
+    setFeedback(null);
     try {
       const { data } = await api.put('/settings', settings);
       setSettings(data);
-      alert('Settings updated successfully');
+      setFeedback({ type: 'success', text: 'Settings updated successfully' });
     } catch (err) {
-      alert('Failed to update settings');
+      setFeedback({ type: 'error', text: err.response?.data?.message || 'Failed to update settings' });
     } finally {
       setSaving(false);
     }
@@ -42,6 +44,18 @@ const SettingsPage = () => {
         <h2 className="page-title">Hospital Settings</h2>
         <p className="page-subtitle">Manage global configuration for your hospital</p>
       </div>
+
+      {feedback && (
+        <div
+          className={`p-3.5 rounded-xl border text-sm font-medium ${
+            feedback.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+              : 'bg-red-50 border-red-200 text-red-600'
+          }`}
+        >
+          {feedback.text}
+        </div>
+      )}
 
       <motion.form initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} onSubmit={handleSubmit} className="space-y-6">
         {/* General Info */}

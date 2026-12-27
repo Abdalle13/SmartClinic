@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Activity, Eye, EyeOff, LogIn, ArrowLeft } from 'lucide-react';
+import { Activity, Eye, EyeOff, LogIn, ArrowLeft, ShieldCheck, CalendarCheck, FileText } from 'lucide-react';
 import { login, clearError } from '../redux/slices/authSlice';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
@@ -21,146 +21,166 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-emerald-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl grid lg:grid-cols-2 gap-0 shadow-2xl rounded-2xl overflow-hidden bg-white">
-        {/* Left Panel */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          className="bg-gradient-to-br from-emerald-600 to-emerald-500 p-10 flex flex-col justify-between hidden lg:flex"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-              <Activity size={22} className="text-white" />
-            </div>
-            <div>
-              <p className="text-white font-bold text-xl">SmartClinic</p>
-            </div>
+    <div className="min-h-screen grid lg:grid-cols-2 bg-white">
+      {/* Left Brand Showcase (50% Desktop) */}
+      <div className="hidden lg:flex flex-col justify-between bg-emerald-700 text-white p-12 xl:p-16">
+        <Link to="/" className="inline-flex items-center gap-3 w-fit">
+          <div className="w-10 h-10 bg-emerald-600 border border-white/25 rounded-xl flex items-center justify-center">
+            <Activity size={22} className="text-white" />
           </div>
-
           <div>
-            <h2 className="text-3xl font-bold text-white leading-tight mb-4">
-              Streamline your<br />clinical operations
+            <p className="font-bold text-xl leading-tight">SmartClinic</p>
+            <p className="text-emerald-200 text-xs">Healthcare Management</p>
+          </div>
+        </Link>
+
+        <div className="max-w-md space-y-8">
+          <div>
+            <h2 className="text-4xl font-bold leading-tight mb-4">
+              Streamline your clinical operations
             </h2>
-            <p className="text-emerald-100 text-sm leading-relaxed mb-8">
-              Manage patients, appointments, medical records, and billing all in one place.
-              Built for modern healthcare teams.
+            <p className="text-emerald-100 text-base leading-relaxed">
+              Manage patients, appointments, medical records, pharmacy, and billing in one unified platform.
             </p>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: 'Patients', value: '2,400+' },
-                { label: 'Doctors', value: '48' },
-                { label: 'Appointments', value: '12K+' },
-                { label: 'Uptime', value: '99.9%' },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white/10 rounded-xl p-4">
-                  <p className="text-white font-bold text-xl">{stat.value}</p>
-                  <p className="text-emerald-100 text-xs">{stat.label}</p>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              { icon: CalendarCheck, title: 'Smart Scheduling', desc: 'Instant doctor appointments & queue tracking' },
+              { icon: FileText, title: 'Electronic Medical Records', desc: 'Secure patient history, labs, and prescriptions' },
+              { icon: ShieldCheck, title: 'Role-Based Portals', desc: 'Dedicated views for Admin, Doctor, Reception & Patient' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-3.5 bg-emerald-800/45 border border-white/10 rounded-xl p-4">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center shrink-0">
+                    <Icon size={18} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm text-white">{item.title}</p>
+                    <p className="text-xs text-emerald-100 mt-0.5">{item.desc}</p>
+                  </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
+        </div>
 
-          <p className="text-emerald-200 text-xs">© 2026 SmartClinic. Built by Abdalle.</p>
-        </motion.div>
-
-        {/* Right Panel - Login Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="p-8 lg:p-10 flex flex-col justify-center"
-        >
-          <div className="flex items-center justify-between mb-6">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-emerald-600 transition-colors group"
+        <div className="flex items-center justify-between text-xs text-emerald-200 border-t border-white/15 pt-6">
+          <span>© 2026 SmartClinic</span>
+          <span>
+            Built by{' '}
+            <a
+              href="https://github.com/Abdalle13"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white font-semibold hover:underline"
             >
-              <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
+              Abdalle Hussein
+            </a>
+          </span>
+        </div>
+      </div>
 
-            {/* Mobile logo */}
-            <div className="flex items-center gap-2 lg:hidden">
-              <div className="w-7 h-7 bg-emerald-500 rounded-lg flex items-center justify-center">
-                <Activity size={16} className="text-white" />
-              </div>
-              <p className="font-bold text-gray-900 text-sm">SmartClinic</p>
+      {/* Right Form Canvas (50% Desktop, 100% Mobile) */}
+      <div className="flex flex-col min-h-screen bg-white">
+        <div className="flex items-center justify-between px-6 sm:px-12 py-6">
+          <Link to="/" className="flex items-center gap-2 lg:hidden">
+            <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+              <Activity size={18} className="text-white" />
             </div>
-          </div>
+            <span className="font-bold text-gray-900 text-base">SmartClinic</span>
+          </Link>
 
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900 mb-1">Welcome back</h1>
-            <p className="text-sm text-gray-500">Sign in to your account to continue</p>
-          </div>
+          <Link
+            to="/"
+            className="ml-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:text-emerald-700 hover:border-emerald-200 transition-colors"
+          >
+            <ArrowLeft size={15} />
+            Back to Home
+          </Link>
+        </div>
 
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600"
-            >
-              {error}
-            </motion.div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              id="email"
-              label="Email address"
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              placeholder="name@company.com"
-              required
-            />
-
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center justify-between">
-                <label htmlFor="password" className="text-sm font-medium text-gray-700">
-                  Password <span className="text-red-500">*</span>
-                </label>
-                <a href="/forgot-password" className="text-xs text-emerald-600 font-medium hover:underline">Forgot password?</a>
-              </div>
-              <div className="relative">
-                <input
-                  id="password"
-                  type={showPass ? 'text' : 'password'}
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="••••••••"
-                  className="input-field pr-10"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                  {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
+        <div className="flex-1 flex items-center justify-center px-6 sm:px-12 pb-12">
+          <div className="w-full max-w-md">
+            <div className="mb-8">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome back</h1>
+              <p className="text-sm text-gray-500">Sign in to your SmartClinic account to continue</p>
             </div>
 
-            <Button
-              type="submit"
-              loading={loading}
-              className="w-full justify-center py-2.5 text-base mt-2"
-            >
-              <LogIn size={18} />
-              Sign In
-            </Button>
-            
-            <p className="text-center text-sm text-gray-500 mt-4">
-              Don't have an account? <a href="/register" className="text-emerald-600 font-semibold hover:underline">Register here</a>
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-5 p-3.5 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600 font-medium"
+              >
+                {error}
+              </motion.div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <Input
+                id="email"
+                label="Email address"
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="you@example.com"
+                required
+              />
+
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="password" className="text-sm font-medium text-gray-700">
+                    Password <span className="text-red-500">*</span>
+                  </label>
+                  <Link to="/forgot-password" className="text-xs text-emerald-600 font-semibold hover:underline">
+                    Forgot password?
+                  </Link>
+                </div>
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={showPass ? 'text' : 'password'}
+                    value={form.password}
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                    placeholder="••••••••"
+                    className="input-field pr-10"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass(!showPass)}
+                    aria-label={showPass ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <Button
+                type="submit"
+                loading={loading}
+                className="w-full justify-center py-3 text-base mt-2"
+              >
+                <LogIn size={18} />
+                Sign In
+              </Button>
+
+              <p className="text-center text-sm text-gray-500 pt-2">
+                Don&apos;t have an account?{' '}
+                <Link to="/register" className="text-emerald-600 font-semibold hover:underline">
+                  Create Account
+                </Link>
+              </p>
+            </form>
+
+            <p className="text-center text-xs text-gray-400 mt-8">
+              Secure access · HIPAA compliant · Role-based permissions
             </p>
-          </form>
-
-          <p className="text-center text-xs text-gray-400 mt-6">
-            Secure access · HIPAA compliant · Role-based permissions
-          </p>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -93,16 +93,20 @@ const DashboardPage = () => {
           <>
             <StatCard index={0} title="Total Patients" value={stats.totalPatients || 0} icon={Users}
               iconColor="text-emerald-500" iconBg="bg-emerald-50"
+              onClick={() => navigate('/patients')}
               trend={trends.patientsPct >= 0 ? 'up' : 'down'}
               trendValue={trends.patientsPct !== undefined ? `${trends.patientsPct >= 0 ? '+' : ''}${trends.patientsPct}%` : undefined} />
             <StatCard index={1} title="Total Doctors" value={stats.totalDoctors || 0} icon={UserCog}
               iconColor="text-blue-500" iconBg="bg-blue-50"
+              onClick={() => navigate('/doctors')}
               trend="up"
               trendValue={trends.doctorsAddedThisMonth > 0 ? `+${trends.doctorsAddedThisMonth}` : undefined} />
             <StatCard index={2} title="Appointments Today" value={stats.appointmentsToday || 0} icon={Calendar}
-              iconColor="text-purple-500" iconBg="bg-purple-50" />
+              iconColor="text-purple-500" iconBg="bg-purple-50"
+              onClick={() => navigate('/appointments')} />
             <StatCard index={3} title="Total Revenue" value={formatCurrency(stats.totalRevenue)} icon={DollarSign}
               iconColor="text-amber-500" iconBg="bg-amber-50"
+              onClick={() => navigate('/invoices')}
               trend={trends.revenuePct >= 0 ? 'up' : 'down'}
               trendValue={trends.revenuePct !== undefined ? `${trends.revenuePct >= 0 ? '+' : ''}${trends.revenuePct}%` : undefined} />
           </>
@@ -110,25 +114,25 @@ const DashboardPage = () => {
         {isDoctor && (
           <>
             <StatCard index={0} title="My Patients" value={stats.myPatients || 0} icon={Users}
-              iconColor="text-emerald-500" iconBg="bg-emerald-50" />
+              iconColor="text-emerald-500" iconBg="bg-emerald-50" onClick={() => navigate('/patients')} />
             <StatCard index={1} title="Appointments Today" value={stats.appointmentsToday || 0} icon={Calendar}
-              iconColor="text-purple-500" iconBg="bg-purple-50" />
+              iconColor="text-purple-500" iconBg="bg-purple-50" onClick={() => navigate('/appointments')} />
             <StatCard index={2} title="Upcoming" value={stats.upcoming || 0} icon={CalendarClock}
-              iconColor="text-blue-500" iconBg="bg-blue-50" />
+              iconColor="text-blue-500" iconBg="bg-blue-50" onClick={() => navigate('/appointments')} />
             <StatCard index={3} title="Completed This Month" value={stats.completedThisMonth || 0} icon={CheckCircle2}
-              iconColor="text-emerald-500" iconBg="bg-emerald-50" />
+              iconColor="text-emerald-500" iconBg="bg-emerald-50" onClick={() => navigate('/records')} />
           </>
         )}
         {isReceptionist && (
           <>
             <StatCard index={0} title="Total Patients" value={stats.totalPatients || 0} icon={Users}
-              iconColor="text-emerald-500" iconBg="bg-emerald-50" />
+              iconColor="text-emerald-500" iconBg="bg-emerald-50" onClick={() => navigate('/patients')} />
             <StatCard index={1} title="Appointments Today" value={stats.appointmentsToday || 0} icon={Calendar}
-              iconColor="text-purple-500" iconBg="bg-purple-50" />
+              iconColor="text-purple-500" iconBg="bg-purple-50" onClick={() => navigate('/appointments')} />
             <StatCard index={2} title="Pending Requests" value={stats.pendingRequests || 0} icon={ClipboardList}
-              iconColor="text-amber-500" iconBg="bg-amber-50" />
+              iconColor="text-amber-500" iconBg="bg-amber-50" onClick={() => navigate('/appointments')} />
             <StatCard index={3} title="Unpaid Invoices" value={stats.unpaidInvoices || 0} icon={Receipt}
-              iconColor="text-rose-500" iconBg="bg-rose-50" />
+              iconColor="text-rose-500" iconBg="bg-rose-50" onClick={() => navigate('/invoices')} />
           </>
         )}
       </div>
