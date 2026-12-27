@@ -22,6 +22,7 @@ const LandingPage = () => {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [bookingForm, setBookingForm] = useState({ name: '', phone: '', email: '', department: '', date: '', time: '09:00' });
   const [bookingStatus, setBookingStatus] = useState(null);
+  const [bookingLoading, setBookingLoading] = useState(false);
   const [activeService, setActiveService] = useState(null);
 
   useEffect(() => {
@@ -32,6 +33,8 @@ const LandingPage = () => {
 
   const handleBookingSubmit = async (e) => {
     e.preventDefault();
+    setBookingLoading(true);
+    setBookingStatus(null);
     try {
       await api.post('/appointments/public-request', {
         name: bookingForm.name,
@@ -47,7 +50,9 @@ const LandingPage = () => {
       setTimeout(() => setBookingStatus(null), 5000);
     } catch (error) {
       console.error('Booking error:', error);
-      alert('Failed to send request. Please try again.');
+      setBookingStatus('error');
+    } finally {
+      setBookingLoading(false);
     }
   };
 
@@ -98,11 +103,7 @@ const LandingPage = () => {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-32 lg:pb-32 overflow-hidden">
-        {/* Background blobs */}
-        <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-[800px] h-[800px] bg-emerald-50 rounded-full blur-3xl opacity-50 -z-10"></div>
-        <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-[600px] h-[600px] bg-blue-50 rounded-full blur-3xl opacity-50 -z-10"></div>
-
+      <section className="relative pt-32 pb-20 lg:pt-32 lg:pb-28 overflow-hidden bg-slate-50/60 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -113,7 +114,7 @@ const LandingPage = () => {
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.1] mb-6 tracking-tight">
               Modern healthcare, <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-blue-600">
+              <span className="text-emerald-600">
                 designed for you.
               </span>
             </h1>
@@ -144,7 +145,7 @@ const LandingPage = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="flex-1 w-full max-w-lg lg:max-w-none relative z-10"
           >
-            <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-blue-500 rounded-[3rem] transform rotate-3 scale-105 opacity-10"></div>
+            <div className="absolute inset-0 bg-emerald-100 rounded-[3rem] transform rotate-3 scale-105 -z-10"></div>
             <img
               src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
               alt="Medical Professionals"
@@ -413,7 +414,12 @@ const LandingPage = () => {
                   </div>
 
                 </div>
-                <Button type="submit" className="w-full py-4 text-base shadow-lg shadow-emerald-500/20 mt-4">Submit Request</Button>
+                {bookingStatus === 'error' && (
+                  <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600 font-medium">
+                    Failed to send request. Please verify your details and try again.
+                  </div>
+                )}
+                <Button type="submit" loading={bookingLoading} className="w-full py-4 text-base shadow-lg shadow-emerald-500/20 mt-4">Submit Request</Button>
                 <p className="text-xs text-center text-gray-400 mt-4">
                   By submitting, you agree to our{' '}
                   <Link to="/terms-of-service" className="underline hover:text-gray-600">Terms of Service</Link> &{' '}
