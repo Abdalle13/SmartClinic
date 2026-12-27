@@ -175,10 +175,26 @@ export const updateProfile = async (req, res) => {
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     user.name = req.body.name || user.name;
-    user.email = req.body.email || user.email;
+    if (req.body.email) {
+      const nextEmail = String(req.body.email).trim().toLowerCase();
+      if (nextEmail !== user.email) {
+        const exists = await User.findOne({ email: nextEmail, _id: { $ne: user._id } });
+        if (exists) return res.status(400).json({ message: 'This email is already in use' });
+        user.email = nextEmail;
+      }
+    }
     if (req.body.phone) user.phone = req.body.phone;
     if (req.body.profilePicture) user.profilePicture = req.body.profilePicture;
-    if (req.body.password) user.password = req.body.password;
+    if (req.body.password) {
+      if (req.body.password.length < 6) {
+        return res.status(400).json({ message: 'New password must be at least 6 characters' });
+      }
+      if (req.body.currentPassword) {
+        const ok = await user.matchPassword(req.body.currentPassword);
+        if (!ok) return res.status(400).json({ message: 'Current password is incorrect' });
+      }
+      user.password = req.body.password;
+    }
 
     const updated = await user.save();
     res.json({
